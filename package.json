@@ -1,0 +1,18 @@
+{
+  "name": "mothmarket",
+  "version": "1.0.0",
+  "description": "Agent services marketplace with instant USDC settlement",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
+  },
+  "keywords": ["usdc", "marketplace", "agents", "commerce"],
+  "author": "Seven (@SevenTheSeeker)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.0",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  }
+}

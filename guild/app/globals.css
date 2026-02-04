@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Guild Brand Colors - Sister to Provision */
+  --guild-green: #0D4F3C;
+  --guild-green-light: #1A6B52;
+  --guild-violet: #7C3AED;
+  --guild-violet-light: #A78BFA;
+  --guild-cream: #FFF8E7;
+  --guild-dark: #1A1A1A;
+  --guild-gray: #6B7280;
+  
+  --background: var(--guild-cream);
+  --foreground: var(--guild-dark);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--guild-green);
+  border-radius: 4px;
+}
+
+/* Gradient text - Guild style */
+.gradient-text {
+  background: linear-gradient(135deg, var(--guild-green) 0%, var(--guild-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animated gradient background */
+.animated-gradient {
+  background: linear-gradient(-45deg, #0D4F3C, #1A6B52, #7C3AED, #A78BFA);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pulse animation for CTAs */
+.pulse-violet {
+  animation: pulse-violet 2s infinite;
+}
+
+@keyframes pulse-violet {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(124, 58, 237, 0);
+  }
+}
+
+/* Float animation */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Subtle hover lift */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-[#0D4F3C] text-white px-6 py-3 rounded-xl font-medium 
+         hover:bg-[#1A6B52] transition-all duration-300
+         shadow-lg hover:shadow-xl;
+}
+
+.btn-secondary {
+  @apply bg-white text-[#0D4F3C] px-6 py-3 rounded-xl font-medium
+         border-2 border-[#0D4F3C] hover:bg-[#0D4F3C] hover:text-white
+         transition-all duration-300;
+}
+
+.btn-violet {
+  @apply bg-[#7C3AED] text-white px-6 py-3 rounded-xl font-medium
+         hover:bg-[#A78BFA] transition-all duration-300
+         shadow-lg hover:shadow-xl;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-2xl p-6 shadow-lg hover-lift;
+}
+
+.card-dark {
+  @apply bg-[#1A1A1A] text-white rounded-2xl p-6 shadow-lg hover-lift;
+}
+
+/* Section padding */
+.section {
+  @apply py-20 px-4 md:px-8;
+}
+
+/* Container */
+.container-custom {
+  @apply max-w-7xl mx-auto;
+}
